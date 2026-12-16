@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Lume — Notas</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ==================================================
+         SIDEBAR
+         ================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <span class="logo-symbol">
+                ✳
+            </span>
+
+            <span>
+                Lume
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a
+                href="diario.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ⌂
+                </span>
+
+                Início
+
+            </a>
+
+
+            <a
+                href="metas.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ◎
+                </span>
+
+                Metas
+
+            </a>
+
+
+            <a
+                href="notas.html"
+                class="menu-item active">
+
+                <span class="icon">
+                    ▤
+                </span>
+
+                Notas
+
+            </a>
+
+
+            <a
+                href="relatorio.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ▥
+                </span>
+
+                Relatórios
+
+            </a>
+
+
+            <a
+                href="saude.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ♡
+                </span>
+
+                Saúde
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <nav class="sidebar-bottom">
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ⚙
+                </span>
+
+                Configurações
+
+            </a>
+
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ?
+                </span>
+
+                Ajuda
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-message">
+
+            <span>
+                ♧
+            </span>
+
+            <p>
+                Foque no progresso,<br>
+                não na perfeição.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ==================================================
+         CONTEÚDO
+         ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1 id="greeting">
+                    Olá!
+                </h1>
+
+                <p id="current-date">
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <button
+                    class="icon-button">
+
+                    ⌕
+
+                </button>
+
+
+                <button
+                    class="icon-button">
+
+                    ♧
+
+                </button>
+
+
+                <div class="profile">
+                    T
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ==================================================
+             CABEÇALHO
+             ================================================== -->
+
+        <section class="notes-header">
+
+            <div>
+
+                <h2>
+                    Minhas notas
+                </h2>
+
+                <p>
+                    Anote ideias, pensamentos e lembretes.
+                </p>
+
+            </div>
+
+
+            <button
+                class="primary-button"
+                id="add-note-button">
+
+                <span>
+                    +
+                </span>
+
+                Nova nota
+
+            </button>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             PESQUISA
+             ================================================== -->
+
+        <div class="notes-toolbar">
+
+            <div class="notes-search">
+
+                <span>
+                    ⌕
+                </span>
+
+                <input
+                    type="search"
+                    id="note-search"
+                    placeholder="Pesquisar notas...">
+
+            </div>
+
+
+            <span
+                class="notes-count"
+                id="notes-count">
+
+                0 notas
+
+            </span>
+
+        </div>
+
+
+
+        <!-- ==================================================
+             HISTÓRICO / LISTA DE NOTAS
+             ================================================== -->
+
+        <section
+            class="notes-list"
+            id="notes-list">
+
+            <!--
+                O JavaScript vai preencher
+                as notas salvas aqui.
+            -->
+
+        </section>
+</main>
+
+</div>
+
+
+
+<!-- ==================================================
+     MODAL — NOVA NOTA
+     ================================================== -->
+
+<div
+    class="modal-overlay"
+    id="note-modal">
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Nova nota
+            </h2>
+
+
+            <button
+                class="close-modal"
+                data-close="note-modal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+
+        <form id="note-form">
+
+
+            <!-- TÍTULO -->
+
+            <label>
+
+                Título
+
+                <input
+                    type="text"
+                    id="note-title"
+                    placeholder="Ex.: Ideias para o projeto"
+                    required>
+
+            </label>
+
+
+
+            <!-- CONTEÚDO -->
+
+            <label>
+
+                Nota
+
+                <textarea
+                    id="note-content"
+                    rows="8"
+                    placeholder="Escreva aqui..."></textarea>
+
+            </label>
+
+
+
+            <!-- AÇÕES -->
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    data-close="note-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Salvar nota
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

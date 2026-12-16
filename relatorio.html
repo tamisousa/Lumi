@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Lume — Relatórios</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ==================================================
+         SIDEBAR
+         ================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <span class="logo-symbol">
+                ✳
+            </span>
+
+            <span>
+                Lume
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a
+                href="diario.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ⌂
+                </span>
+
+                Início
+
+            </a>
+
+
+            <a
+                href="metas.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ◎
+                </span>
+
+                Metas
+
+            </a>
+
+
+            <a
+                href="notas.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ▤
+                </span>
+
+                Notas
+
+            </a>
+
+
+            <a
+                href="relatorio.html"
+                class="menu-item active">
+
+                <span class="icon">
+                    ▥
+                </span>
+
+                Relatórios
+
+            </a>
+
+
+            <a
+                href="saude.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ♡
+                </span>
+
+                Saúde
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <nav class="sidebar-bottom">
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ⚙
+                </span>
+
+                Configurações
+
+            </a>
+
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ?
+                </span>
+
+                Ajuda
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-message">
+
+            <span>
+                ♧
+            </span>
+
+            <p>
+                Foque no progresso,<br>
+                não na perfeição.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ==================================================
+         CONTEÚDO
+         ================================================== -->
+
+    <main class="main-content report-page">
+
+
+        <!-- ==================================================
+             CABEÇALHO
+             ================================================== -->
+
+        <header class="report-header">
+
+            <div>
+
+                <h1 id="greeting">
+                    Olá!
+                </h1>
+
+                <p id="current-date"></p>
+
+                <h2 class="report-page-title">
+                    Relatórios
+                </h2>
+
+                <p>
+                    Acompanhe seus hábitos e veja seu progresso.
+                </p>
+
+            </div>
+
+
+            <div class="report-header-actions">
+                <div class="profile">T</div>
+            </div>
+
+        </header>
+
+
+
+        <!-- ==================================================
+             INDICADORES PRINCIPAIS
+             ================================================== -->
+
+        <section class="report-kpis">
+
+
+            <!-- TAREFAS CONCLUÍDAS -->
+
+            <article class="report-kpi-card">
+
+                <div class="report-kpi-icon completed">
+                    ✓
+                </div>
+
+                <div>
+
+                    <span>
+                        Tarefas concluídas
+                    </span>
+
+                    <strong id="report-completed">
+                        0
+                    </strong>
+
+                    <small id="report-completed-comparison">
+                        —
+                    </small>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- TAREFAS PENDENTES -->
+
+            <article class="report-kpi-card">
+
+                <div class="report-kpi-icon pending">
+                    ◷
+                </div>
+
+                <div>
+
+                    <span>
+                        Tarefas pendentes
+                    </span>
+
+                    <strong id="report-pending">
+                        0
+                    </strong>
+
+                    <small
+                        id="report-pending-comparison"
+                        class="negative-text">
+
+                        —
+
+                    </small>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- TAXA DE CONCLUSÃO -->
+
+            <article class="report-kpi-card">
+
+                <div class="report-kpi-icon rate">
+                    ↗
+                </div>
+
+                <div>
+
+                    <span>
+                        Taxa de conclusão
+                    </span>
+
+                    <strong id="report-completion-rate">
+                        0%
+                    </strong>
+
+                    <small>
+                        —
+                    </small>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- COMPROMISSOS -->
+
+            <article class="report-kpi-card">
+
+                <div class="report-kpi-icon appointments">
+                    ▣
+                </div>
+
+                <div>
+
+                    <span>
+                        Compromissos realizados
+                    </span>
+
+                    <strong id="report-appointments">
+                        0
+                    </strong>
+
+                    <small>
+                        —
+                    </small>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             GRÁFICOS PRINCIPAIS
+             ================================================== -->
+
+        <section class="report-main-grid">
+
+
+            <!-- ==================================================
+                 PRODUTIVIDADE
+                 ================================================== -->
+
+            <article class="report-panel productivity-panel">
+
+                <div class="report-panel-header">
+
+                    <div>
+
+                        <h2>
+                            Produtividade ao longo do tempo
+                        </h2>
+
+                        <p>
+                            Tarefas concluídas por dia
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="report-info-button">
+
+                        i
+
+                    </button>
+
+                </div>
+
+
+                <!-- gráfico -->
+
+                <div
+                    class="productivity-chart"
+                    id="productivity-chart">
+
+                    <div class="chart-empty">
+
+                        <span>
+                            ⌁
+                        </span>
+
+                        <p>
+                            Seus dados de produtividade aparecerão aqui.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- resumo produtividade -->
+
+                <div class="productivity-summary">
+
+
+                    <div class="productivity-day">
+
+                        <span>
+                            ↑ Dia mais produtivo
+                        </span>
+
+                        <strong
+                            id="best-day">
+
+                            —
+
+                        </strong>
+
+                        <small
+                            id="best-day-count">
+
+                            —
+
+                        </small>
+
+                    </div>
+
+
+                    <div class="productivity-day">
+
+                        <span>
+                            ↓ Dia menos produtivo
+                        </span>
+
+                        <strong
+                            id="worst-day"
+                            class="negative-text">
+
+                            —
+
+                        </strong>
+
+                        <small
+                            id="worst-day-count">
+
+                            —
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ==================================================
+                 DISTRIBUIÇÃO POR CATEGORIA
+                 ================================================== -->
+
+            <article class="report-panel category-panel">
+
+                <div class="report-panel-header">
+
+                    <div>
+
+                        <h2>
+                            Onde seu tempo está indo?
+                        </h2>
+
+                        <p>
+                            Distribuição por categoria
+                        </p>
+
+                    </div>
+
+
+                    <div class="category-toggle">
+
+                        <button
+                            class="category-toggle-button active"
+                            data-category-type="tasks">
+
+                            Tarefas
+
+                        </button>
+
+
+                        <button
+                            class="category-toggle-button"
+                            data-category-type="appointments">
+
+                            Compromissos
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="category-content">
+
+
+                    <!-- DONUT -->
+
+                    <div class="category-chart">
+
+                        <div
+                            class="donut-chart"
+                            id="category-donut">
+
+                            <div class="donut-center">
+
+                                <strong
+                                    id="category-total">
+
+                                    0
+
+                                </strong>
+
+                                <span>
+                                    total
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- LEGENDA -->
+
+                    <div
+                        class="category-list"
+                        id="category-list">
+
+                        <div class="category-empty">
+
+                            Nenhuma tarefa cadastrada no período.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             CARDS INFERIORES
+             ================================================== -->
+
+        <section class="report-bottom-grid">
+
+
+            <!-- ==================================================
+                 TAREFAS PENDENTES
+                 ================================================== -->
+
+            <article class="report-panel pending-panel">
+
+                <div class="report-panel-header">
+
+                    <div>
+
+                        <h2>
+                            Tarefas pendentes
+                        </h2>
+
+                        <p>
+                            Atrasadas e não concluídas
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="report-arrow-button">
+
+                        →
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="pending-list"
+                    id="pending-list">
+
+                    <div class="report-empty">
+
+                        Nenhuma tarefa atrasada.
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="report-link"
+                    id="show-all-pending">
+
+                    Ver todas
+
+                </button>
+
+            </article>
+
+
+
+            <!-- ==================================================
+                 TAREFAS ADIADAS
+                 ================================================== -->
+
+            <article class="report-panel postponed-panel">
+
+                <div class="report-panel-header">
+
+                    <div>
+
+                        <h2>
+                            Tarefas adiadas
+                        </h2>
+
+                        <p>
+                            Reagendadas no período
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="postponed-stats">
+
+
+                    <div class="postponed-stat">
+
+                        <div class="postponed-icon blue">
+                            ↻
+                        </div>
+
+
+                        <div>
+
+                            <strong
+                                id="postponed-total">
+
+                                0
+
+                            </strong>
+
+                            <span>
+                                Tarefas reagendadas
+                            </span>
+
+                        </div>
+
+
+                        <small>
+                            —
+                        </small>
+
+                    </div>
+
+
+
+                    <div class="postponed-stat">
+
+                        <div class="postponed-icon orange">
+                            ↻
+                        </div>
+
+
+                        <div>
+
+                            <strong
+                                id="postponed-multiple">
+
+                                0
+
+                            </strong>
+
+                            <span>
+                                Adiada mais de uma vez
+                            </span>
+
+                        </div>
+
+
+                        <small>
+                            —
+                        </small>
+
+                    </div>
+
+
+
+                    <div class="postponed-stat">
+
+                        <div class="postponed-icon purple">
+                            %
+
+                        </div>
+
+
+                        <div>
+
+                            <strong
+                                id="postponed-rate">
+
+                                0%
+
+                            </strong>
+
+                            <span>
+                                Taxa de adiamento
+                            </span>
+
+                        </div>
+
+
+                        <small>
+                            —
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="report-link blue-link">
+
+                    Ver detalhes
+
+                </button>
+
+            </article>
+
+
+
+            <!-- ==================================================
+                 STATUS DAS TAREFAS
+                 ================================================== -->
+
+            <article class="report-panel status-panel">
+
+                <div class="report-panel-header">
+
+                    <div>
+
+                        <h2>
+                            Status das tarefas
+                        </h2>
+
+                        <p>
+                            Visão geral do período
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-content">
+
+
+                    <div class="status-chart">
+
+                        <div
+                            class="status-donut"
+                            id="status-donut">
+
+                            <div class="status-donut-center">
+
+                                <strong
+                                    id="status-total">
+
+                                    0
+
+                                </strong>
+
+                                <span>
+                                    total
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div
+                        class="status-legend"
+                        id="status-legend">
+
+                        <div class="status-empty">
+
+                            Nenhuma tarefa cadastrada.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="status-note">
+                    Uma tarefa atrasada também pode aparecer como pendente.
+                </p>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             INSIGHTS
+             ================================================== -->
+
+        <section class="report-panel insights-panel">
+
+
+            <div class="insights-header">
+
+                <div class="insights-icon">
+                    ✦
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Insights do período
+                    </h2>
+
+                    <p>
+                        Informações encontradas a partir dos seus dados.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="insights-list"
+                id="insights-list">
+
+
+                <div class="insight-empty">
+
+                    Continue registrando suas tarefas e compromissos
+                    para o Lume encontrar padrões na sua rotina.
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             AVISO
+             ================================================== -->
+
+        <p class="report-disclaimer">
+
+            Relatórios baseados nas tarefas e compromissos cadastrados.
+
+        </p>
+</main>
+
+</div>
+
+
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

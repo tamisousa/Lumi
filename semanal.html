@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Lume — Semanal</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <span class="logo-symbol">
+                ✳
+            </span>
+
+            <span>
+                Lume
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a
+                href="diario.html"
+                class="menu-item active">
+
+                <span class="icon">
+                    ⌂
+                </span>
+
+                Início
+
+            </a>
+
+
+            <a
+                href="metas.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ◎
+                </span>
+
+                Metas
+
+            </a>
+
+
+            <a
+                href="notas.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ▤
+                </span>
+
+                Notas
+
+            </a>
+
+
+            <a
+                href="relatorio.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ▥
+                </span>
+
+                Relatórios
+
+            </a>
+
+
+            <a
+                href="saude.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ♡
+                </span>
+
+                Saúde
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <nav class="sidebar-bottom">
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ⚙
+                </span>
+
+                Configurações
+
+            </a>
+
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ?
+                </span>
+
+                Ajuda
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-message">
+
+            <span>
+                ♧
+            </span>
+
+            <p>
+                Foque no progresso,<br>
+                não na perfeição.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================= CONTEÚDO ================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1 id="greeting">
+                    Olá!
+                </h1>
+
+                <p id="current-date">
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <button
+                    class="icon-button">
+
+                    ⌕
+
+                </button>
+
+
+                <button
+                    class="icon-button">
+
+                    ♧
+
+                </button>
+
+
+                <div class="profile">
+                    T
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= AÇÕES ================= -->
+
+        <div class="weekly-top-actions">
+
+            <button
+                class="weekly-add-task"
+                id="weekly-add-task">
+
+                <span>
+                    +
+                </span>
+
+                Adicionar tarefa
+
+            </button>
+
+
+            <button
+                class="weekly-add-appointment"
+                id="weekly-add-appointment">
+
+                <span>
+                    ▣
+                </span>
+
+                Adicionar compromisso
+
+            </button>
+
+        </div>
+
+
+
+        <!-- ================= SEMANA ================= -->
+
+        <section class="weekly-weekdays">
+
+            <article class="weekly-day-card" data-day="segunda">
+                <div class="weekly-day-header"><div><h3>Segunda</h3><span class="weekly-date"></span></div><span class="today-badge" hidden>Hoje</span></div>
+                <div class="weekly-statistics">
+                    <div class="weekly-stat task-stat"><div class="stat-icon">✓</div><div><strong class="weekly-task-count">0 tarefas</strong><small class="weekly-priority-count" hidden>0 altas prioridades</small></div></div>
+                    <div class="weekly-stat appointment-stat"><div class="stat-icon">▣</div><div><strong class="weekly-appointment-count">0 compromissos</strong></div></div>
+                </div>
+                <div class="weekly-divider"></div><div class="weekly-events"><div class="weekly-empty">Nenhuma tarefa ou compromisso.</div></div>
+                <button class="weekly-details-button" type="button" data-day-details="segunda">Ver detalhes <span>›</span></button>
+            </article>
+
+            <article class="weekly-day-card" data-day="terca">
+                <div class="weekly-day-header"><div><h3>Terça</h3><span class="weekly-date"></span></div><span class="today-badge" hidden>Hoje</span></div>
+                <div class="weekly-statistics">
+                    <div class="weekly-stat task-stat"><div class="stat-icon">✓</div><div><strong class="weekly-task-count">0 tarefas</strong><small class="weekly-priority-count" hidden>0 altas prioridades</small></div></div>
+                    <div class="weekly-stat appointment-stat"><div class="stat-icon">▣</div><div><strong class="weekly-appointment-count">0 compromissos</strong></div></div>
+                </div>
+                <div class="weekly-divider"></div><div class="weekly-events"><div class="weekly-empty">Nenhuma tarefa ou compromisso.</div></div>
+                <button class="weekly-details-button" type="button" data-day-details="terca">Ver detalhes <span>›</span></button>
+            </article>
+
+            <article class="weekly-day-card" data-day="quarta">
+                <div class="weekly-day-header"><div><h3>Quarta</h3><span class="weekly-date"></span></div><span class="today-badge" hidden>Hoje</span></div>
+                <div class="weekly-statistics">
+                    <div class="weekly-stat task-stat"><div class="stat-icon">✓</div><div><strong class="weekly-task-count">0 tarefas</strong><small class="weekly-priority-count" hidden>0 altas prioridades</small></div></div>
+                    <div class="weekly-stat appointment-stat"><div class="stat-icon">▣</div><div><strong class="weekly-appointment-count">0 compromissos</strong></div></div>
+                </div>
+                <div class="weekly-divider"></div><div class="weekly-events"><div class="weekly-empty">Nenhuma tarefa ou compromisso.</div></div>
+                <button class="weekly-details-button" type="button" data-day-details="quarta">Ver detalhes <span>›</span></button>
+            </article>
+
+            <article class="weekly-day-card" data-day="quinta">
+                <div class="weekly-day-header"><div><h3>Quinta</h3><span class="weekly-date"></span></div><span class="today-badge" hidden>Hoje</span></div>
+                <div class="weekly-statistics">
+                    <div class="weekly-stat task-stat"><div class="stat-icon">✓</div><div><strong class="weekly-task-count">0 tarefas</strong><small class="weekly-priority-count" hidden>0 altas prioridades</small></div></div>
+                    <div class="weekly-stat appointment-stat"><div class="stat-icon">▣</div><div><strong class="weekly-appointment-count">0 compromissos</strong></div></div>
+                </div>
+                <div class="weekly-divider"></div><div class="weekly-events"><div class="weekly-empty">Nenhuma tarefa ou compromisso.</div></div>
+                <button class="weekly-details-button" type="button" data-day-details="quinta">Ver detalhes <span>›</span></button>
+            </article>
+
+            <article class="weekly-day-card" data-day="sexta">
+                <div class="weekly-day-header"><div><h3>Sexta</h3><span class="weekly-date"></span></div><span class="today-badge" hidden>Hoje</span></div>
+                <div class="weekly-statistics">
+                    <div class="weekly-stat task-stat"><div class="stat-icon">✓</div><div><strong class="weekly-task-count">0 tarefas</strong><small class="weekly-priority-count" hidden>0 altas prioridades</small></div></div>
+                    <div class="weekly-stat appointment-stat"><div class="stat-icon">▣</div><div><strong class="weekly-appointment-count">0 compromissos</strong></div></div>
+                </div>
+                <div class="weekly-divider"></div><div class="weekly-events"><div class="weekly-empty">Nenhuma tarefa ou compromisso.</div></div>
+                <button class="weekly-details-button" type="button" data-day-details="sexta">Ver detalhes <span>›</span></button>
+            </article>
+
+        </section>
+
+        <section class="weekly-weekend">
+            <article class="weekly-weekend-card" data-day="sabado">
+                <div class="weekend-day-name"><h3>Sábado</h3><span class="weekly-date"></span></div>
+                <div class="weekend-stats">
+                    <div class="weekend-stat"><div class="stat-icon task-stat">✓</div><strong class="weekly-task-count">0 tarefas</strong></div>
+                    <div class="weekend-stat"><div class="stat-icon appointment-stat">▣</div><strong class="weekly-appointment-count">0 compromissos</strong></div>
+                </div>
+                <div class="weekend-events"><div class="weekly-events"><div class="weekly-empty">Nenhuma tarefa ou compromisso.</div></div></div>
+                <span></span>
+                <button class="weekly-details-button" type="button" data-day-details="sabado">Ver detalhes <span>›</span></button>
+            </article>
+
+            <article class="weekly-weekend-card" data-day="domingo">
+                <div class="weekend-day-name"><h3>Domingo</h3><span class="weekly-date"></span></div>
+                <div class="weekend-stats">
+                    <div class="weekend-stat"><div class="stat-icon task-stat">✓</div><strong class="weekly-task-count">0 tarefas</strong></div>
+                    <div class="weekend-stat"><div class="stat-icon appointment-stat">▣</div><strong class="weekly-appointment-count">0 compromissos</strong></div>
+                </div>
+                <div class="weekend-events"><div class="weekly-events"><div class="weekly-empty">Nenhuma tarefa ou compromisso.</div></div></div>
+                <span></span>
+                <button class="weekly-details-button" type="button" data-day-details="domingo">Ver detalhes <span>›</span></button>
+            </article>
+        </section>
+
+        <nav class="view-navigation">
+            <a href="diario.html" class="view-button">Diário</a>
+            <a href="semanal.html" class="view-button active">Semanal</a>
+            <a href="mensal.html" class="view-button">Mensal</a>
+        </nav>
+
+    </main>
+
+</div>
+
+<!-- ==================================================
+     MODAL DE TAREFA
+     ================================================== -->
+
+<div
+    class="modal-overlay"
+    id="task-modal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Adicionar tarefa
+            </h2>
+
+            <button
+                class="close-modal"
+                data-close="task-modal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form id="task-form">
+
+            <label>
+
+                Tarefa
+
+                <input
+                    type="text"
+                    id="task-title"
+                    required>
+
+            </label>
+
+
+            <div class="form-row">
+
+                <label>
+
+                    Data
+
+                    <input
+                        type="date"
+                        id="task-date"
+                        required>
+
+                </label>
+
+
+                <label>
+
+                    Horário
+
+                    <input
+                        type="time"
+                        id="task-time">
+
+                </label>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <label>
+
+                    Categoria
+
+                    <select id="task-category">
+
+                        <option value="trabalho">
+                            Trabalho
+                        </option>
+
+                        <option value="estudos">
+                            Estudos
+                        </option>
+
+                        <option value="pessoal">
+                            Pessoal
+                        </option>
+
+                    <option value="lazer">
+                        Lazer
+                    </option>
+
+                        <option value="saude">
+                            Saúde
+                        </option>
+
+                        <option value="outro">
+                            Outros
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    Prioridade
+
+                    <select id="task-priority">
+
+                        <option value="high">
+                            Alta
+                        </option>
+
+                        <option value="medium">
+                            Média
+                        </option>
+
+                        <option value="low">
+                            Baixa
+                        </option>
+
+                    </select>
+
+                </label>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    data-close="task-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Adicionar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     MODAL DE COMPROMISSO
+     ================================================== -->
+
+<div
+    class="modal-overlay"
+    id="appointment-modal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Adicionar compromisso
+            </h2>
+
+            <button
+                class="close-modal"
+                data-close="appointment-modal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form id="appointment-form">
+
+            <label>
+
+                Compromisso
+
+                <input
+                    type="text"
+                    id="appointment-title"
+                    required>
+
+            </label>
+
+
+            <div class="form-row">
+
+                <label>
+
+                    Data
+
+                    <input
+                        type="date"
+                        id="appointment-date"
+                        required>
+
+                </label>
+
+
+                <label>
+
+                    Horário
+
+                    <input
+                        type="time"
+                        id="appointment-time"
+                        required>
+
+                </label>
+
+            </div>
+
+
+            <label>
+
+                Categoria
+
+                <select id="appointment-category">
+
+                    <option value="trabalho">
+                        Trabalho
+                    </option>
+
+                    <option value="estudos">
+                        Estudos
+                    </option>
+
+                    <option value="pessoal">
+                        Pessoal
+                    </option>
+
+                    <option value="lazer">
+                        Lazer
+                    </option>
+
+                    <option value="saude">
+                        Saúde
+                    </option>
+
+                    <option value="outro">
+                        Outros
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Local ou observação
+
+                <input
+                    type="text"
+                    id="appointment-location">
+
+            </label>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    data-close="appointment-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Adicionar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+
+
+<div class="modal-overlay" id="weekly-details-modal">
+    <div class="modal day-details-modal">
+        <div class="modal-header">
+            <div><h2 id="weekly-details-title">Detalhes do dia</h2><p id="weekly-details-date" class="modal-subtitle"></p></div>
+            <button class="close-modal" data-close="weekly-details-modal">×</button>
+        </div>
+        <div class="day-details-section"><h3>Tarefas</h3><div id="weekly-details-tasks" class="day-details-list"></div></div>
+        <div class="day-details-section"><h3>Compromissos</h3><div id="weekly-details-appointments" class="day-details-list"></div></div>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

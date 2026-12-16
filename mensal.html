@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Lume — Mensal</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ==================================================
+         SIDEBAR
+         ================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <span class="logo-symbol">
+                ✳
+            </span>
+
+            <span>
+                Lume
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a
+                href="diario.html"
+                class="menu-item active">
+
+                <span class="icon">
+                    ⌂
+                </span>
+
+                Início
+
+            </a>
+
+
+            <a
+                href="metas.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ◎
+                </span>
+
+                Metas
+
+            </a>
+
+
+            <a
+                href="notas.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ▤
+                </span>
+
+                Notas
+
+            </a>
+
+
+            <a
+                href="relatorio.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ▥
+                </span>
+
+                Relatórios
+
+            </a>
+
+
+            <a
+                href="saude.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ♡
+                </span>
+
+                Saúde
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <nav class="sidebar-bottom">
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ⚙
+                </span>
+
+                Configurações
+
+            </a>
+
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ?
+                </span>
+
+                Ajuda
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-message">
+
+            <span>
+                ♧
+            </span>
+
+            <p>
+                Foque no progresso,<br>
+                não na perfeição.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ==================================================
+         CONTEÚDO
+         ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1 id="greeting">
+                    Olá!
+                </h1>
+
+                <p id="current-date">
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <button
+                    class="icon-button">
+
+                    ⌕
+
+                </button>
+
+
+                <button
+                    class="icon-button">
+
+                    ♧
+
+                </button>
+
+
+                <div class="profile">
+                    T
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ==================================================
+             AÇÕES
+             ================================================== -->
+
+        <div class="monthly-actions">
+
+            <button
+                class="monthly-add-task"
+                id="monthly-add-task">
+
+                <span>
+                    +
+                </span>
+
+                Adicionar tarefa
+
+            </button>
+
+
+            <button
+                class="monthly-add-appointment"
+                id="monthly-add-appointment">
+
+                <span>
+                    ▣
+                </span>
+
+                Adicionar compromisso
+
+            </button>
+
+        </div>
+
+
+
+        <!-- ==================================================
+             CALENDÁRIO
+             ================================================== -->
+
+        <section class="calendar-panel">
+
+
+            <!-- CABEÇALHO DO CALENDÁRIO -->
+
+            <div class="calendar-header">
+
+                <button
+                    class="calendar-arrow"
+                    id="previous-month"
+                    aria-label="Mês anterior">
+
+                    ‹
+
+                </button>
+
+
+                <h2 id="calendar-month">
+                    Agosto de 2026
+                </h2>
+
+
+                <button
+                    class="calendar-arrow"
+                    id="next-month"
+                    aria-label="Próximo mês">
+
+                    ›
+
+                </button>
+
+            </div>
+
+
+
+            <!-- DIAS DA SEMANA -->
+
+            <div class="calendar-weekdays">
+
+                <span>
+                    Dom
+                </span>
+
+                <span>
+                    Seg
+                </span>
+
+                <span>
+                    Ter
+                </span>
+
+                <span>
+                    Qua
+                </span>
+
+                <span>
+                    Qui
+                </span>
+
+                <span>
+                    Sex
+                </span>
+
+                <span>
+                    Sáb
+                </span>
+
+            </div>
+
+
+
+            <!--
+                O JavaScript vai preencher
+                os dias automaticamente.
+
+                Mesmo sem tarefas ou compromissos,
+                o calendário continuará aparecendo.
+            -->
+
+            <div
+                class="calendar-grid"
+                id="calendar-grid">
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             NAVEGAÇÃO
+             ================================================== -->
+
+        <nav class="view-navigation">
+
+            <a
+                href="diario.html"
+                class="view-button">
+
+                Diário
+
+            </a>
+
+
+            <a
+                href="semanal.html"
+                class="view-button">
+
+                Semanal
+
+            </a>
+
+
+            <a
+                href="mensal.html"
+                class="view-button active">
+
+                Mensal
+
+            </a>
+
+        </nav>
+
+    </main>
+
+</div>
+
+
+
+<!-- ==================================================
+     MODAL — TAREFA
+     ================================================== -->
+
+<div
+    class="modal-overlay"
+    id="task-modal">
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Adicionar tarefa
+            </h2>
+
+
+            <button
+                class="close-modal"
+                data-close="task-modal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+
+        <form id="task-form">
+
+
+            <label>
+
+                Tarefa
+
+                <input
+                    type="text"
+                    id="task-title"
+                    required>
+
+            </label>
+
+
+
+            <div class="form-row">
+
+                <label>
+
+                    Data
+
+                    <input
+                        type="date"
+                        id="task-date"
+                        required>
+
+                </label>
+
+
+                <label>
+
+                    Horário
+
+                    <input
+                        type="time"
+                        id="task-time">
+
+                </label>
+
+            </div>
+
+
+
+            <div class="form-row">
+
+                <label>
+
+                    Categoria
+
+                    <select id="task-category">
+
+                        <option value="trabalho">
+                            Trabalho
+                        </option>
+
+                        <option value="estudos">
+                            Estudos
+                        </option>
+
+                        <option value="pessoal">
+                            Pessoal
+                        </option>
+
+                    <option value="lazer">
+                        Lazer
+                    </option>
+
+                        <option value="saude">
+                            Saúde
+                        </option>
+
+                        <option value="outro">
+                            Outros
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    Prioridade
+
+                    <select id="task-priority">
+
+                        <option value="high">
+                            Alta
+                        </option>
+
+                        <option value="medium">
+                            Média
+                        </option>
+
+                        <option value="low">
+                            Baixa
+                        </option>
+
+                    </select>
+
+                </label>
+
+            </div>
+
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    data-close="task-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Adicionar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     MODAL — COMPROMISSO
+     ================================================== -->
+
+<div
+    class="modal-overlay"
+    id="appointment-modal">
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Adicionar compromisso
+            </h2>
+
+
+            <button
+                class="close-modal"
+                data-close="appointment-modal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+
+        <form id="appointment-form">
+
+
+            <label>
+
+                Compromisso
+
+                <input
+                    type="text"
+                    id="appointment-title"
+                    required>
+
+            </label>
+
+
+
+            <div class="form-row">
+
+                <label>
+
+                    Data
+
+                    <input
+                        type="date"
+                        id="appointment-date"
+                        required>
+
+                </label>
+
+
+                <label>
+
+                    Horário
+
+                    <input
+                        type="time"
+                        id="appointment-time"
+                        required>
+
+                </label>
+
+            </div>
+
+
+
+            <label>
+
+                Categoria
+
+                <select id="appointment-category">
+
+                    <option value="trabalho">
+                        Trabalho
+                    </option>
+
+                    <option value="estudos">
+                        Estudos
+                    </option>
+
+                    <option value="pessoal">
+                        Pessoal
+                    </option>
+
+                    <option value="lazer">
+                        Lazer
+                    </option>
+
+                    <option value="saude">
+                        Saúde
+                    </option>
+
+                    <option value="outro">
+                        Outros
+                    </option>
+
+                </select>
+
+            </label>
+
+
+
+            <label>
+
+                Local ou observação
+
+                <input
+                    type="text"
+                    id="appointment-location">
+
+            </label>
+
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    data-close="appointment-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Adicionar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="modal-overlay" id="monthly-details-modal">
+    <div class="modal day-details-modal">
+        <div class="modal-header">
+            <div><h2 id="monthly-details-title">Detalhes do dia</h2><p id="monthly-details-date" class="modal-subtitle"></p></div>
+            <button class="close-modal" data-close="monthly-details-modal">×</button>
+        </div>
+        <div class="day-details-section"><h3>Tarefas</h3><div id="monthly-details-tasks" class="day-details-list"></div></div>
+        <div class="day-details-section"><h3>Compromissos</h3><div id="monthly-details-appointments" class="day-details-list"></div></div>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

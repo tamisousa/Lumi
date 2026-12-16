@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lume — Diário</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= MENU LATERAL ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-symbol">✳</span>
+            <span>Lume</span>
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="diario.html" class="menu-item active">
+                <span class="icon">⌂</span>
+                Início
+            </a>
+
+            <a href="metas.html" class="menu-item">
+                <span class="icon">◎</span>
+                Metas
+            </a>
+
+            <a href="notas.html" class="menu-item">
+                <span class="icon">▤</span>
+                Notas
+            </a>
+
+            <a href="relatorio.html" class="menu-item">
+                <span class="icon">▥</span>
+                Relatórios
+            </a>
+
+            <a href="saude.html" class="menu-item">
+                <span class="icon">♡</span>
+                Saúde
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <nav class="sidebar-bottom">
+
+            <a href="configuracoes.html" class="menu-item">
+                <span class="icon">⚙</span>
+                Configurações
+            </a>
+
+            <a href="ajuda.html" class="menu-item">
+                <span class="icon">?</span>
+                Ajuda
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-message">
+
+            <span>♧</span>
+
+            <p>
+                Foque no progresso,<br>
+                não na perfeição.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= CONTEÚDO ================= -->
+
+    <main class="main-content">
+
+
+        <!-- CABEÇALHO -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1 id="greeting">Olá!</h1>
+
+                <p id="current-date"></p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <button
+                    class="icon-button"
+                    title="Pesquisar">
+
+                    ⌕
+
+                </button>
+
+
+                <button
+                    class="icon-button"
+                    title="Notificações">
+
+                    ♧
+
+                </button>
+
+
+                <div class="profile">
+                    T
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= RESUMO ================= -->
+
+        <section class="summary-grid">
+
+
+            <!-- PROGRESSO -->
+
+            <div class="summary-card">
+
+                <div class="summary-card-header">
+
+                    <div>
+
+                        <span class="summary-label">
+                            PROGRESSO DO DIA
+                        </span>
+
+                        <strong id="task-progress-text">
+                            0/0 tarefas concluídas
+                        </strong>
+
+                    </div>
+
+
+                    <span id="progress-percent">
+                        0%
+                    </span>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div
+                        class="progress-fill"
+                        id="daily-progress">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PRÓXIMO COMPROMISSO -->
+
+            <div class="summary-card next-appointment">
+
+                <div class="appointment-icon">
+                    ▣
+                </div>
+
+
+                <div class="next-appointment-info">
+
+                    <span class="summary-label">
+                        PRÓXIMO COMPROMISSO
+                    </span>
+
+
+                    <strong id="next-appointment-title">
+                        Nenhum compromisso
+                    </strong>
+
+
+                    <span id="next-appointment-time">
+                        —
+                    </span>
+
+                </div>
+
+
+                <span class="arrow">
+                    ›
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ÁREA PRINCIPAL ================= -->
+
+        <section class="daily-grid">
+
+
+            <!-- ================= TAREFAS ================= -->
+
+            <section class="panel tasks-panel">
+
+                <div class="panel-header">
+
+                    <div class="tasks-title">
+
+                        <h2>
+                            Tarefas de hoje
+                        </h2>
+
+
+                        <div class="task-filter-wrap">
+                            <button class="filter-button" id="filter-button" type="button" title="Filtrar tarefas" aria-label="Filtrar tarefas" aria-expanded="false">⚱</button>
+                            <div class="task-filter-menu" id="task-filter-menu" hidden>
+                                <button type="button" data-filter="all">Todas</button>
+                                <button type="button" data-filter="high">Alta prioridade</button>
+                                <button type="button" data-filter="medium">Média prioridade</button>
+                                <button type="button" data-filter="low">Baixa prioridade</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+
+                <div
+                    class="task-list"
+                    id="task-list">
+
+                    <div class="empty-state">
+
+                        Nenhuma tarefa para hoje.
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="add-button"
+                    id="add-task-button">
+
+                    + Adicionar tarefa
+
+                </button>
+
+            </section>
+
+
+
+
+
+
+            <!-- ================= AGENDA ================= -->
+
+            <section class="panel agenda-panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Agenda de hoje
+                    </h2>
+
+                    <span class="panel-icon">
+                        ▣
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="agenda-list"
+                    id="agenda-list">
+
+                    <div class="empty-state">
+
+                        Nenhum compromisso para hoje.
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="add-button"
+                    id="add-appointment-button">
+
+                    + Adicionar compromisso
+
+                </button>
+
+            </section>
+            <div class="right-column">
+
+
+                <!-- NOTAS RÁPIDAS -->
+
+                <section class="panel quick-notes">
+
+                    <div class="panel-header">
+
+                        <h2>
+                            Notas rápidas
+                        </h2>
+
+
+                        <button
+                            class="more-button"
+                            title="Mais opções">
+
+                            ...
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="quick-note-editor">
+                        <textarea class="quick-note-area" id="quick-note" placeholder="Escreva uma nota rápida..."></textarea>
+                        <button class="quick-note-save" id="quick-note-save" type="button">Salvar nota</button>
+                    </div>
+
+                </section>
+
+
+
+                <!-- METAS -->
+
+                <section class="panel goals-panel">
+
+                    <div class="panel-header">
+
+                        <h2>
+                            Metas
+                        </h2>
+
+
+                        <button
+                            class="more-button"
+                            title="Mais opções">
+
+                            ...
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="goals-list"
+                        id="goals-list">
+
+                        <div class="empty-state">
+
+                            Nenhuma meta cadastrada.
+
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="metas.html"
+                        class="view-goals">
+
+                        Ver todas as metas
+
+                    </a>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= NAVEGAÇÃO ================= -->
+
+        <nav class="view-navigation">
+
+            <a
+                href="diario.html"
+                class="view-button active">
+
+                Diário
+
+            </a>
+
+
+            <a
+                href="semanal.html"
+                class="view-button">
+
+                Semanal
+
+            </a>
+
+
+            <a
+                href="mensal.html"
+                class="view-button">
+
+                Mensal
+
+            </a>
+
+        </nav>
+
+    </main>
+
+</div>
+
+
+
+<!-- ================================================== -->
+<!-- MODAL — ADICIONAR TAREFA -->
+<!-- ================================================== -->
+
+<div
+    class="modal-overlay"
+    id="task-modal">
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Nova tarefa
+            </h2>
+
+
+            <button
+                class="close-modal"
+                data-close="task-modal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+
+        <form id="task-form">
+
+            <input type="hidden" id="task-date">
+
+
+            <label>
+
+                Nome da tarefa
+
+                <input
+                    type="text"
+                    id="task-name"
+                    placeholder="Digite a tarefa"
+                    required>
+
+            </label>
+
+
+
+            <label>
+
+                Categoria
+
+                <select id="task-category">
+
+                    <option value="">
+                        Selecionar categoria
+                    </option>
+
+                    <option value="trabalho">
+                        Trabalho
+                    </option>
+
+                    <option value="estudos">
+                        Estudos
+                    </option>
+
+                    <option value="pessoal">
+                        Pessoal
+                    </option>
+
+                    <option value="lazer">
+                        Lazer
+                    </option>
+
+                    <option value="saude">
+                        Saúde
+                    </option>
+
+                    <option value="outro">
+                        Outro
+                    </option>
+
+                </select>
+
+            </label>
+
+
+
+            <label>
+
+                Prioridade
+
+                <select id="task-priority">
+
+                    <option value="low">
+                        Baixa
+                    </option>
+
+                    <option value="medium">
+                        Média
+                    </option>
+
+                    <option value="high">
+                        Alta
+                    </option>
+
+                </select>
+
+            </label>
+
+            <div class="task-repeat-section">
+
+                <label>
+                    Repetir tarefa
+
+                    <select id="task-repeat">
+                        <option value="none">Não repetir</option>
+                        <option value="daily">Todos os dias</option>
+                        <option value="weekly">Semanalmente</option>
+                        <option value="custom">Personalizado</option>
+                    </select>
+                </label>
+
+
+                <div
+                    class="repeat-days"
+                    id="repeat-days"
+                    hidden>
+
+                    <span class="repeat-label">
+                        Repetir nos dias
+                    </span>
+
+                    <div class="repeat-day-buttons">
+
+                        <label class="repeat-day">
+                            <input type="checkbox" value="1">
+                            <span>S</span>
+                        </label>
+
+                        <label class="repeat-day">
+                            <input type="checkbox" value="2">
+                            <span>T</span>
+                        </label>
+
+                        <label class="repeat-day">
+                            <input type="checkbox" value="3">
+                            <span>Q</span>
+                        </label>
+
+                        <label class="repeat-day">
+                            <input type="checkbox" value="4">
+                            <span>Q</span>
+                        </label>
+
+                        <label class="repeat-day">
+                            <input type="checkbox" value="5">
+                            <span>S</span>
+                        </label>
+
+                        <label class="repeat-day">
+                            <input type="checkbox" value="6">
+                            <span>S</span>
+                        </label>
+
+                        <label class="repeat-day">
+                            <input type="checkbox" value="0">
+                            <span>D</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="repeat-custom"
+                    id="repeat-custom"
+                    hidden>
+
+                    <label>
+
+                        Intervalo
+
+                        <div class="repeat-interval">
+                            <span>A cada</span>
+
+                            <input
+                                type="number"
+                                id="task-repeat-interval"
+                                min="1"
+                                max="365"
+                                value="15">
+
+                            <span>dias</span>
+                        </div>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    data-close="task-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Adicionar tarefa
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================================================== -->
+<!-- MODAL — ADICIONAR COMPROMISSO -->
+<!-- ================================================== -->
+
+<div
+    class="modal-overlay"
+    id="appointment-modal">
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Novo compromisso
+            </h2>
+
+
+            <button
+                class="close-modal"
+                data-close="appointment-modal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+
+        <form id="appointment-form">
+
+            <input type="hidden" id="appointment-date">
+
+
+            <label>
+
+                Título
+
+                <input
+                    type="text"
+                    id="appointment-name"
+                    placeholder="Digite o compromisso"
+                    required>
+
+            </label>
+
+
+
+            <label>
+
+                Categoria
+
+                <select id="appointment-category">
+
+                    <option value="">
+                        Selecionar categoria
+                    </option>
+
+                    <option value="trabalho">
+                        Trabalho
+                    </option>
+
+                    <option value="estudos">
+                        Estudos
+                    </option>
+
+                    <option value="pessoal">
+                        Pessoal
+                    </option>
+
+                    <option value="lazer">
+                        Lazer
+                    </option>
+
+                    <option value="saude">
+                        Saúde
+                    </option>
+
+                    <option value="outro">
+                        Outro
+                    </option>
+
+                </select>
+
+            </label>
+
+
+
+            <div class="form-row">
+
+
+                <label>
+
+                    Início
+
+                    <input
+                        type="time"
+                        id="appointment-start"
+                        required>
+
+                </label>
+
+
+                <label>
+
+                    Fim
+
+                    <input
+                        type="time"
+                        id="appointment-end">
+
+                </label>
+
+            </div>
+
+
+
+            <label>
+
+                Local
+
+                <input
+                    type="text"
+                    id="appointment-location"
+                    placeholder="Opcional">
+
+            </label>
+
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    data-close="appointment-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Adicionar compromisso
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

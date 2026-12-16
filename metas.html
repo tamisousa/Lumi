@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Lume — Metas</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ==================================================
+         SIDEBAR
+         ================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <span class="logo-symbol">
+                ✳
+            </span>
+
+            <span>
+                Lume
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a
+                href="diario.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ⌂
+                </span>
+
+                Início
+
+            </a>
+
+
+            <a
+                href="metas.html"
+                class="menu-item active">
+
+                <span class="icon">
+                    ◎
+                </span>
+
+                Metas
+
+            </a>
+
+
+            <a
+                href="notas.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ▤
+                </span>
+
+                Notas
+
+            </a>
+
+
+            <a
+                href="relatorio.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ▥
+                </span>
+
+                Relatórios
+
+            </a>
+
+
+            <a
+                href="saude.html"
+                class="menu-item">
+
+                <span class="icon">
+                    ♡
+                </span>
+
+                Saúde
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <nav class="sidebar-bottom">
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ⚙
+                </span>
+
+                Configurações
+
+            </a>
+
+
+            <a
+                href="#"
+                class="menu-item">
+
+                <span class="icon">
+                    ?
+                </span>
+
+                Ajuda
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-message">
+
+            <span>
+                ♧
+            </span>
+
+            <p>
+                Foque no progresso,<br>
+                não na perfeição.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ==================================================
+         CONTEÚDO
+         ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1 id="greeting">
+                    Olá!
+                </h1>
+
+                <p id="current-date">
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <button
+                    class="icon-button">
+
+                    ⌕
+
+                </button>
+
+
+                <button
+                    class="icon-button">
+
+                    ♧
+
+                </button>
+
+
+                <div class="profile">
+                    T
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ==================================================
+             CABEÇALHO DAS METAS
+             ================================================== -->
+
+        <section class="goals-header">
+
+            <div>
+
+                <h2>
+                    Minhas metas
+                </h2>
+
+                <p>
+                    Acompanhe seus objetivos e seu progresso.
+                </p>
+
+            </div>
+
+
+            <button
+                class="primary-button"
+                id="add-goal-button">
+
+                <span>
+                    +
+                </span>
+
+                Adicionar meta
+
+            </button>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             LISTA DE METAS
+             ================================================== -->
+
+        <section
+            class="goals-page-list"
+            id="goals-page-list">
+
+            <!--
+                O JavaScript vai preencher
+                as metas cadastradas aqui.
+            -->
+
+        </section>
+</main>
+
+</div>
+
+
+
+<!-- ==================================================
+     MODAL — ADICIONAR META
+     ================================================== -->
+
+<div
+    class="modal-overlay"
+    id="goal-modal">
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Adicionar meta
+            </h2>
+
+
+            <button
+                class="close-modal"
+                data-close="goal-modal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+
+        <form id="goal-form">
+
+
+            <!-- NOME -->
+
+            <label>
+
+                Nome da meta
+
+                <input
+                    type="text"
+                    id="goal-name"
+                    placeholder="Ex.: Ler 12 livros"
+                    required>
+
+            </label>
+
+
+
+            <!-- CATEGORIA -->
+
+            <label>
+
+                Categoria
+
+                <select id="goal-category">
+
+                    <option value="estudos">
+                        Estudos
+                    </option>
+
+                    <option value="carreira">
+                        Carreira
+                    </option>
+
+                    <option value="financeiro">
+                        Financeiro
+                    </option>
+
+                    <option value="saude">
+                        Saúde
+                    </option>
+
+                    <option value="pessoal">
+                        Pessoal
+                    </option>
+
+                </select>
+
+            </label>
+
+
+
+            <!-- PROGRESSO -->
+
+            <div class="form-row">
+
+
+                <label>
+
+                    Objetivo
+
+                    <input
+                        type="number"
+                        id="goal-target"
+                        min="1"
+                        step="any"
+                        placeholder="12"
+                        required>
+
+                </label>
+
+
+                <label>
+
+                    Unidade
+
+                    <input
+                        type="text"
+                        id="goal-unit"
+                        placeholder="livros">
+
+                </label>
+
+            </div>
+
+
+
+            <!-- PRAZO -->
+
+            <label>
+
+                Prazo
+
+                <input
+                    type="date"
+                    id="goal-deadline"
+                    required>
+
+            </label>
+
+
+
+            <!-- MOTIVAÇÃO -->
+
+            <label>
+
+                Por que essa meta é importante para você?
+
+                <textarea
+                    id="goal-motivation"
+                    rows="4"
+                    placeholder="Escreva o motivo que vai te ajudar a continuar...">
+                </textarea>
+
+            </label>
+
+
+
+            <!-- AÇÕES -->
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    data-close="goal-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Criar meta
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     MODAL — ADICIONAR PROGRESSO
+     ================================================== -->
+
+<div
+    class="modal-overlay"
+    id="progress-modal">
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Adicionar progresso
+            </h2>
+
+
+            <button
+                class="close-modal"
+                data-close="progress-modal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+
+        <form id="progress-form">
+
+
+            <!-- VALOR -->
+
+            <label>
+
+                Quanto você avançou?
+
+                <input
+                    type="number"
+                    id="progress-value"
+                    min="0"
+                    step="any"
+                    placeholder="Ex.: 1"
+                    required>
+
+            </label>
+
+
+
+            <!-- DESCRIÇÃO -->
+
+            <label>
+
+                Descrição
+
+                <textarea
+                    id="progress-description"
+                    rows="4"
+                    placeholder="Ex.: Li a seleção de artigos do capítulo 3.">
+                </textarea>
+
+            </label>
+
+
+
+            <!-- AÇÕES -->
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    data-close="progress-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Adicionar progresso
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>
